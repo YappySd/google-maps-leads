@@ -1,0 +1,34 @@
+# Скопируйте в config.toml и поменяйте под задачу.
+# Аргументы командной строки важнее этого файла.
+
+[search]
+query = "стоматологія"     # что искать, как в строке поиска Google Maps
+city = "Харків"            # город: границы берутся из Geocoding API
+# bbox = "49.889,36.096,50.096,36.456"   # или точные границы: юг,запад,север,восток
+included_type = ""         # строгий тип Google, например "dentist" (пусто — без фильтра)
+language = "uk"            # язык названий и адресов
+region = "ua"
+
+[grid]
+cell_km = 5                # размер стартовой клетки
+max_depth = 3              # сколько раз можно делить клетку, где API упёрся в 60 мест
+
+[filters]
+min_rating = 0             # 0 — без фильтра
+min_reviews = 0
+only_operational = true    # убрать закрытые
+require_phone = false      # только с телефоном
+merge_branches = false     # филиалы с одним названием и телефоном — одной строкой
+
+[limits]
+max_requests = 500         # защита от лишних расходов: после лимита сбор останавливается
+
+[output]
+dir = "output"
+excel = true
+csv = true
+
+[google_sheets]
+spreadsheet_id = ""        # ID из адреса таблицы; пусто — не записывать
+worksheet = "Компании"
+credentials = "credentials/service_account.json"
